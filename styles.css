@@ -299,6 +299,11 @@ body {
   overflow: hidden;
 }
 
+.client-group:nth-child(even) {
+  background: #f5f7fb;
+  border-color: #cbd5e1;
+}
+
 .client-group-header {
   display: flex;
   align-items: center;
@@ -308,6 +313,20 @@ body {
   padding: 13px 18px;
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
+}
+
+.client-group:nth-child(even) .client-group-header {
+  background: #e9eff7;
+  border-bottom-color: #cbd5e1;
+}
+
+.client-group:nth-child(even) thead th {
+  background: #eef3f9;
+}
+
+.client-group:nth-child(even) .client-avatar {
+  background: #dbeafe;
+  color: #1e40af;
 }
 
 .client-group-title {
