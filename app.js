@@ -600,12 +600,6 @@ document.querySelectorAll('[data-close]').forEach((btn) => {
   btn.addEventListener('click', () => closeModal(btn.dataset.close));
 });
 
-document.querySelectorAll('.modal-backdrop').forEach((bg) => {
-  bg.addEventListener('click', (e) => {
-    if (e.target === bg) bg.classList.add('hidden');
-  });
-});
-
 els.recordForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const id = document.getElementById('recordId').value;
