@@ -14,7 +14,7 @@ if (!$isLoggedIn) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Giriş — Hosting &amp; Domain Takip</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=<?= @filemtime(__DIR__ . '/styles.css') ?: 1 ?>" />
   <link rel="icon" type="image/png" href="fav.png">
   <style>
     .login-wrap {
@@ -103,7 +103,7 @@ if (!$isLoggedIn) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hosting &amp; Domain Takip — Barış Uçar</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=<?= @filemtime(__DIR__ . '/styles.css') ?: 1 ?>" />
   <link rel="icon" type="image/png" href="fav.png">
 </head>
 <body>
@@ -374,6 +374,6 @@ if (!$isLoggedIn) {
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=<?= @filemtime(__DIR__ . '/app.js') ?: 1 ?>"></script>
 </body>
 </html>
