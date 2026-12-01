@@ -54,13 +54,17 @@ if (!$isLoggedIn) {
 </head>
 <body>
   <div class="login-wrap">
-    <form id="loginForm" class="login-card">
+    <form id="loginForm" class="login-card" method="post" action="api.php?route=login">
       <div class="brand-mark"><img src="fav.png" alt="logo" style="width: 42px;"></div>
       <h1>Hosting &amp; Domain Takip</h1>
-      <p>Devam etmek için şifrenizi girin.</p>
+      <p>Devam etmek için kullanıcı adı ve şifrenizi girin.</p>
       <div class="field">
+        <label for="username">Kullanıcı Adı</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus placeholder="Kullanıcı adınız" />
+      </div>
+      <div class="field" style="margin-top:12px;">
         <label for="password">Yönetim Şifresi</label>
-        <input id="password" type="password" required autofocus placeholder="••••••••" />
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Giriş Yap</button>
       <div id="loginError" class="login-error hidden"></div>
@@ -71,17 +75,18 @@ if (!$isLoggedIn) {
       e.preventDefault();
       const errBox = document.getElementById('loginError');
       errBox.classList.add('hidden');
+      const username = document.getElementById('username').value.trim();
       const password = document.getElementById('password').value;
       const res = await fetch('api.php?route=login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ username, password }),
       });
       if (res.ok) {
         window.location.reload();
       } else {
         const data = await res.json().catch(() => ({}));
-        errBox.textContent = data.error || 'Hatalı şifre';
+        errBox.textContent = data.error || 'Hatalı kullanıcı adı veya şifre';
         errBox.classList.remove('hidden');
       }
     });
@@ -190,7 +195,7 @@ if (!$isLoggedIn) {
     </main>
 
     <footer class="footer">
-      <span>Veriler korumalı <code>data/records.json</code> dosyasında saklanır · barisucar.com</span>
+      <span>Veriler korumalı <code>data/records.json</code> dosyasında saklanır · myonetim.bau-m.com</span>
     </footer>
   </div>
 
