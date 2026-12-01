@@ -195,7 +195,7 @@ if (!$isLoggedIn) {
     </main>
 
     <footer class="footer">
-      <span>Veriler korumalı <code>data/records.json</code> dosyasında saklanır · myonetim.bau-m.com</span>
+      <span>Veriler korumalı <code>data/records.json</code> dosyasında saklanır.</span>
     </footer>
   </div>
 
