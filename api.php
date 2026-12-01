@@ -84,12 +84,14 @@ $method = $_SERVER['REQUEST_METHOD'];
 // Login / Logout
 if ($route === 'login' && $method === 'POST') {
     $body = get_json_body();
+    $username = trim((string)($body['username'] ?? ''));
     $password = (string)($body['password'] ?? '');
-    if (hash_equals(PANEL_PASSWORD, $password)) {
+    $userOk = !defined('PANEL_USERNAME') || hash_equals(PANEL_USERNAME, $username);
+    if ($userOk && hash_equals(PANEL_PASSWORD, $password)) {
         $_SESSION['authenticated'] = true;
         send_json(200, ['ok' => true]);
     }
-    send_json(401, ['error' => 'Hatalı şifre']);
+    send_json(401, ['error' => 'Hatalı kullanıcı adı veya şifre']);
 }
 
 if ($route === 'logout' && $method === 'POST') {
